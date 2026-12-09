@@ -1,14 +1,22 @@
 -- ============================================================
 -- E-Commerce Sales Analytics Database
--- Author: Jonathan George
+-- Author: Joshua George
+-- Description: Normalized relational database for analyzing
+--   e-commerce sales performance, customer behavior,
+--   and inventory management.
 -- ============================================================
 
+-- Drop tables if they exist (for clean re-runs)
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS customers;
 DROP TABLE IF EXISTS regions;
+
+-- ============================================================
+-- DIMENSION TABLES
+-- ============================================================
 
 CREATE TABLE regions (
     region_id       INTEGER PRIMARY KEY,
@@ -45,6 +53,10 @@ CREATE TABLE products (
     FOREIGN KEY (category_id) REFERENCES categories(category_id)
 );
 
+-- ============================================================
+-- FACT TABLES
+-- ============================================================
+
 CREATE TABLE orders (
     order_id        INTEGER PRIMARY KEY,
     customer_id     INTEGER      NOT NULL,
@@ -66,6 +78,7 @@ CREATE TABLE order_items (
     FOREIGN KEY (product_id) REFERENCES products(product_id)
 );
 
+-- Indexes for common query patterns
 CREATE INDEX idx_orders_customer   ON orders(customer_id);
 CREATE INDEX idx_orders_date       ON orders(order_date);
 CREATE INDEX idx_order_items_order ON order_items(order_id);
